@@ -3,11 +3,9 @@
 <img src="build/13-glove-front.jpg" width="49%" alt="Sneaky Gestures V2 - Front"><img src="build/14-glove-back.jpg" width="49%" alt="Sneaky Gestures V2 - Back">
 
 
-A wearable BLE-MIDI gestural instrument. The thumb acts as a common electrode
-that touches conductive pads on the other fingers to play notes; a flex sensor
-in the index finger bends pitch, a thumb FSR sends aftertouch, and the
-accelerometer streams two continuous MIDI CCs. A 7-LED RGBW strip on the back
-of the hand displays the current mode at a glance.
+A wearable BLE-MIDI gestural instrument. Touch your thumb to conductive pads on the other fingers to play notes; a flex sensor in the index finger plays glissando, the thumb FSR sends aftertouch and the
+accelerometer streams two continuous MIDI CCs. A 7-LED RGBW strip on the back 
+of the hand brings the bling when playing notes and displays the current mode at a glance.
 
 Built on a **Seeed XIAO nRF52840 Sense**. Transmits as a standard BLE-MIDI
 device — pair it with any DAW, hardware synth, or mobile MIDI host.
@@ -24,11 +22,11 @@ Youtube Demo:
 ## Features
 
 - **12 finger pads** (3 per finger × 4 fingers) playing scale-quantized MIDI
-- **20 scales** including major, minor, modes, pentatonic, blues, exotic
-  modes — selectable live
+- **20 scales** including major, minor, modes, phrygian, pentatonic, blues, exotic
+  modes — selectable live. Don't like my scales? Add your own!
 - **Flex-bend** continuous **glissando** sweep mapped across the configured note range,
   scale-quantized
-- **Two-axis accelerometer CCs** — CC1 / CC11 by default, swappable
+- **Two-axis accelerometer CCs** — CC1 / CC11 by default, swappable or changeable
 - **Channel aftertouch** from the thumb FSR
 - **Smooth, low-latency continuous control** — the accelerometer CCs, aftertouch,
   and flex bend each run through an adaptive (One Euro) low-pass filter that
@@ -41,7 +39,7 @@ Youtube Demo:
   the flex-range editor — works alongside incoming MIDI clock
 - **Tempo-tracking pitch bend** — automatically retunes to the host's clock
   so samples stay in pitch when the project tempo changes
-- **63 presets** persisted to onboard flash; MIDI Program Change recalls them
+- **63 presets** persisted to onboard flash; MIDI Program Change for preset recall 
 - **Save / load confirmation flash** — a 300 ms LED bar confirms each preset
   write (orange→cyan) and recall (green→cyan)
 - **Serial patch backup/restore** — dump every preset to the USB serial console
@@ -78,7 +76,15 @@ and preset-browser modes each host several sub-views with their own LED layouts.
 
 The full visual reference is in [LED_Mode_Reference.html](https://htmlpreview.github.io/?https://github.com/sneak-thief/Sneaky-Gestures-V2/blob/main/documentation/LED_Mode_Reference.html)
 
-## Build
+
+## Make it and play it 
+
+- Build images [README.md](build/README.md)
+- User guide [README.md](documentation/README.md)
+- LED display [LED_Mode_Reference.html](https://htmlpreview.github.io/?https://github.com/sneak-thief/Sneaky-Gestures-V2/blob/main/documentation/LED_Mode_Reference.html)
+
+
+## Software Build
 
 This is a [PlatformIO](https://platformio.org/) project targeting the Adafruit
 nRF52 BSP which is also used by the Seeed XIAO Sense. 
@@ -127,11 +133,6 @@ All declared in `platformio.ini`:
 7. **Quick-tap the pinky palm** to cycle the note-spread (1–4).
 8. **Double-tap the back of the hand** to flash the battery level.
 
-Documented in detail: 
-
-- Build images [README.md](build/README.md)
-- User guide [README.md](documentation/README.md)
-- LED display [LED_Mode_Reference.html](https://htmlpreview.github.io/?https://github.com/sneak-thief/Sneaky-Gestures-V2/blob/main/documentation/LED_Mode_Reference.html)
 
 ## Serial patch backup & restore
 
@@ -192,6 +193,10 @@ are rejected on load.
 
 ```
 
+## License
+
+GNU GENERAL PUBLIC LICENSE Version 3
+
 ## History
 
 The original wired Sneaky Gestures V1 was first developed in 2012 and based on the [ACSensorizer](https://www.midibox.org/dokuwiki/acsensorizer_04)  / [MIDIbox](https://www.ucapps.de/) platform:
@@ -204,3 +209,4 @@ I perfomed live on tour with V1 for a year for my [Sneak-Thief](https://sneak-th
 Fun fact: Imogen Heap's team for her MiMu gloves referenced Sneaky Gestures V1 in their [development blog](https://theglovesproject.com/data-gloves-overview/).
 
 Coda: _the lost glove is happy_
+
